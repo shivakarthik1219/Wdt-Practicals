@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Registration Form</title>
+
+<style>	body {	font-family: Arial, sans-serif;
+background: #f2f2f2;
+}
+
+.container {	width: 400px; margin: 40px auto;	background:
+white;	padding: 20px;	border-radius: 10px;	box-shadow: 0 0 10px rgba(0,0,0,0.2);
+}
+
+h2 {	text-align: center;
+}
+
+input, textarea, select { width: 100%;
+padding: 8px; margin: 8px 0; border-radius: 5px; border: 1px solid #ccc;
+}
+ 
+
+
+
+
+.gender { display: flex; gap: 10px;
+}
+
+.error { color: red;
+font-size: 13px;
+}
+
+button {
+width: 100%; padding: 10px;
+background: #007BFF; color: white;	border:
+none;	border-radius:
+5px;	cursor: pointer;
+}
+
+button:hover {
+background: #0056b3;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h2>Student Registration</h2>
+
+<form id="studentForm" onsubmit="return validateForm()">
+
+<label>Enrollment Number:</label>
+<input type="text" id="enroll">
+<div class="error" id="enrollError"></div>
+
+<label>Name:</label>
+<input type="text" id="name">
+<div class="error" id="nameError"></div>
+
+<label>Email:</label>
+ 
+
+
+
+
+<input type="text" id="email">
+<div class="error" id="emailError"></div>
+
+<label>Password:</label>
+<input type="password" id="password">
+<div class="error" id="passwordError"></div>
+
+<label>Confirm Password:</label>
+<input type="password" id="confirmPassword">
+<div class="error" id="confirmPasswordError"></div>
+
+<label>Phone Number:</label>
+<input type="text" id="phone">
+<div class="error" id="phoneError"></div>
+
+<label>Address:</label>
+<textarea id="address"></textarea>
+<div class="error" id="addressError"></div>	<label>Gender:</label>
+<div class="gender">
+<input type="radio" name="gender" value="Male"> Male
+<input type="radio" name="gender" value="Female"> Female
+</div>
+<div class="error" id="genderError"></div>
+
+<label>Branch:</label>
+<select id="branch">
+<option value="">Select Branch</option>
+<option>Computer Science</option>
+<option>Information Technology</option>
+<option>Mechanical</option>
+<option>Civil</option>
+</select>
+<div class="error" id="branchError"></div>
+
+<button type="submit">Register</button>
+</form>
+</div>
+
+<script>
+function validateForm() {
+ 
+
+
+
+
+let isValid = true;
+
+// Get values  let enroll = document.getElementById("enroll").value.trim(); let name = document.getElementById("name").value.trim();	let email = document.getElementById("email").value.trim();		let password = document.getElementById("password").value;	let confirmPassword = document.getElementById("confirmPassword").value;	let phone = document.getElementById("phone").value.trim();			let address =
+document.getElementById("address").value.trim();	let gender = document.querySelector('input[name="gender"]:checked'); let branch = document.getElementById("branch").value;
+
+// Clear previous errors
+document.querySelectorAll(".error").forEach(e => e.innerText = "");
+
+// Enrollment  if (enroll === "") {
+document.getElementById("enrollError").innerText = "Enrollment number required"; isValid = false;
+}
+
+// Name  if (name === "") {
+document.getElementById("nameError").innerText = "Name is required"; isValid = false;
+}
+// Email validation  let emailPattern = /^[^
+]+@[^ ]+\.[a-z]{2,3}$/;
+if (!email.match(emailPattern)) {
+document.getElementById("emailError").innerText = "Invalid email format"; isValid = false;
+}
+
+// Password	if (password.length < 6) {	document.getElementById("passwordError").innerText
+= "Password must be at least 6 characters";	isValid = false;
+}
+
+// Confirm Password  if (password !== confirmPassword) {
+document.getElementById("confirmPasswordError").innerText = "Passwords do not match"; isValid = false;
+}
+ 
+
+
+
+
+// Phone validation (10 digits)	let phonePattern = /^[0-9]{10}$/;  if
+(!phone.match(phonePattern)) {	document.getElementById("phoneError").innerText = "Enter valid 10-digit phone number";	isValid = false;
+}
+
+// Address  if (address === "") {
+document.getElementById("addressError").innerText = "Address required"; isValid = false;
+}
+
+// Gender  if (!gender) {
+document.getElementById("genderError").innerText = "Select gender"; isValid = false;
+}
+
+// Branch  if (branch === "") {
+document.getElementById("branchError").innerText = "Select branch"; isValid = false;
+}
+
+return isValid;
+}
+</script>
+
+</body>
+</html>

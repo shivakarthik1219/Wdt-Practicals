@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IRCTC Demo</title>
+<link
+href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrapicons@1.11.1/font/bootstrap-icons.css">
+<style>
+:root { --irctc-blue: #213d77; --irctc-orange: #fb792b; --irctc-green: #278c52; }
+body { background-color: #f0f2f5; font-family: 'Segoe UI', Tahoma, Geneva, Verdana,
+sans-serif; }
+.navbar { background: white; border-bottom: 3px solid var(--irctc-blue); }
+.hero { background: var(--irctc-blue); padding: 30px 0; color: white; border-radius:
+0 0 40px 40px; margin-bottom: 20px; }
+/* Auth Cards */
+.auth-card { max-width: 450px; margin: 20px auto; border-radius: 15px; border:
+none; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+.search-section { background: white; border-radius: 20px; box-shadow: 0 10px
+30px rgba(0,0,0,0.1); padding: 40px; }
+/* Train & Tickets */
+FACULTY OF ENGINEERING AND TECHNOLOGY
+Department of Computer Science Engineering &
+Cyber Security
+01CC0402– Web Development Technology – Lab#7
+Bharath Ravikanti (92400119308)
+.train-card { border: 1px solid #ddd; border-radius: 12px; background: white;
+margin-bottom: 15px; transition: 0.3s; }
+.train-card:hover { border-color: var(--irctc-orange); transform: translateY(-2px); }
+.avail-box { border: 1px solid #ced4da; border-radius: 8px; padding: 10px; textalign: center; cursor: pointer; background: #f8f9fa; }
+.text-available { color: var(--irctc-green); font-weight: bold; }
+.ticket-box { max-width: 600px; margin: 20px auto; background: white; border: 2px
+dashed #ccc; padding: 30px; border-radius: 10px; }
+.ticket-header { border-bottom: 2px solid var(--irctc-blue); padding-bottom: 10px;
+margin-bottom: 20px; }
+.btn-irctc { background: var(--irctc-blue); color: white; font-weight: 600; }
+.btn-irctc:hover { background: #1a305e; color: white; }
+#loginPage, #searchPage, #resultsPage, #bookingPage, #forgotPage, #ticketPage {
+display: none; }
+#registerPage { display: block; }
+</style>
+</head>
+<body>
+<nav class="navbar shadow-sm sticky-top">
+<div class="container d-flex justify-content-between">
+<a class="navbar-brand fw-bold text-primary" href="#"
+onclick="location.reload()">
+<img src="download.png" width="40" class="me-2">IRCTC
+</a>
+<div id="userBadge" class="d-none">
+<span class="badge bg-light text-dark border me-2" id="displayUser"></span>
+FACULTY OF ENGINEERING AND TECHNOLOGY
+Department of Computer Science Engineering &
+Cyber Security
+01CC0402– Web Development Technology – Lab#7
+Bharath Ravikanti (92400119308)
+<button class="btn btn-sm btn-danger"
+onclick="location.reload()">Logout</button>
+</div>
+</div>
+</nav>
+<div class="hero text-center">
+<h3 class="fw-bold m-0">Indian Railways</h3>
+<p class="small m-0">Safety | Security | Punctuality</p>
+</div>
+<div class="container">
+<div id="registerPage" class="card auth-card p-4">
+<h4 class="text-center fw-bold mb-4" style="color: var(--irctcblue);">Register</h4>
+<form id="regForm">
+<div class="mb-3">
+<label class="form-label small fw-bold">Full Name</label>
+<input type="text" class="form-control" id="regName" required>
+</div>
+<div class="mb-3">
+<label class="form-label small fw-bold">Email</label>
+<input type="email" class="form-control" id="regEmail" required>
+</div>
+<div class="mb-3">
+<label class="form-label small fw-bold">Mobile (10 Digits)</label>
+FACULTY OF ENGINEERING AND TECHNOLOGY
+Department of Computer Science Engineering &
+Cyber Security
+01CC0402– Web Development Technology – Lab#7
+Bharath Ravikanti (92400119308)
+<input type="text" class="form-control" id="regPhone" maxlength="10"
+oninput="this.value = this.value.replace(/[^0-9]/g, '')" placeholder="Numbers only"
+required>
+</div>
+<div class="mb-3">
+<label class="form-label small fw-bold">Set Password</label>
+<input type="password" class="form-control" id="regPass" required>
+</div>
+<button type="submit" class="btn btn-irctc w-100">CREATE ACCOUNT</button>
+<p class="text-center mt-3 small">Have an account? <a href="#"
+onclick="showPage('loginPage')">Login</a></p>
+</form>
+</div>
+<div id="forgotPage" class="card auth-card p-4">
+<h4 class="text-center fw-bold mb-4 text-warning">Reset Password</h4>
+<p class="small text-muted">Enter registered mobile to receive a mock OTP.</p>
+<div class="mb-3">
+<input type="text" id="forgotPhone" class="form-control" placeholder="10-digit
+Mobile">
+</div>
+<button class="btn btn-warning w-100 fw-bold" onclick="mockReset()">SEND
+OTP</button>
+<p class="text-center mt-3 small"><a href="#"
+onclick="showPage('loginPage')">Back to Login</a></p>
+</div>
+<div id="loginPage" class="card auth-card p-4">
+<h4 class="text-center fw-bold mb-4" style="color: var(--irctc-blue);">Login</h4>
+FACULTY OF ENGINEERING AND TECHNOLOGY
+Department of Computer Science Engineering &
+Cyber Security
+01CC0402– Web Development Technology – Lab#7
+Bharath Ravikanti (92400119308)
+<form id="logForm">
+<div class="mb-3">
+<input type="email" id="logEmail" class="form-control" placeholder="Email"
+required>
+</div>
+<div class="mb-3">
+<input type="password" id="logPass" class="form-control"
+placeholder="Password" required>
+</div>
+<button type="submit" class="btn btn-irctc w-100">SIGN IN</button>
+<div class="d-flex justify-content-between mt-3 small">
+<a href="#" onclick="showPage('forgotPage')">Forgot Password?</a>
+<a href="#" onclick="showPage('registerPage')">Register</a>
+</div>
+</form>
+</div>
+<div id="searchPage" class="search-section">
+<h4 class="mb-4 fw-bold"><i class="bi bi-search text-primary"></i> Search
+Trains</h4>
+<form id="searchForm" class="row g-3">
+<div class="col-md-4">
+<input type="text" id="fromStn" class="form-control form-control-lg"
+placeholder="From Station" required>
+</div>
+<div class="col-md-4">
+<input type="text" id="toStn" class="form-control form-control-lg"
+placeholder="To Station" required>
+FACULTY OF ENGINEERING AND TECHNOLOGY
+Department of Computer Science Engineering &
+Cyber Security
+01CC0402– Web Development Technology – Lab#7
+Bharath Ravikanti (92400119308)
+</div>
+<div class="col-md-4">
+<input type="date" id="travelDate" class="form-control form-control-lg"
+required>
+</div>
+<div class="col-12 mt-4">
+<button type="submit" class="btn btn-success btn-lg w-100 fw-bold">SEARCH
+TRAINS</button>
+</div>
+</form>
+</div>
+<div id="resultsPage" class="mt-4">
+<h4 id="routeDisplay" class="fw-bold mb-3 text-center"></h4>
+<div id="trainList"></div>
+</div>
+<div id="bookingPage" class="card auth-card p-4" style="max-width: 600px;">
+<h4 class="text-primary fw-bold mb-3">Passenger Details</h4>
+<div class="mb-3"><input type="text" class="form-control" id="pName"
+placeholder="Full Name"></div>
+<div class="row g-2 mb-3">
+<div class="col-6"><input type="number" class="form-control" id="pAge"
+placeholder="Age"></div>
+<div class="col-6">
+<select class="form-select"
+id="pGender"><option>Male</option><option>Female</option></select>
+</div>
+</div>
+FACULTY OF ENGINEERING AND TECHNOLOGY
+Department of Computer Science Engineering &
+Cyber Security
+01CC0402– Web Development Technology – Lab#7
+Bharath Ravikanti (92400119308)
+<div class="alert alert-secondary small"><b>Payment:</b> UPI (Google Pay /
+PhonePe)</div>
+<button class="btn btn-success w-100 fw-bold" onclick="handlePayment()">PAY &
+BOOK</button>
+</div>
+<div id="ticketPage" class="ticket-box shadow">
+<div class="ticket-header d-flex justify-content-between">
+<h4 class="fw-bold text-primary m-0">ELECTRONIC TICKET</h4>
+<img src="https://www.irctc.co.in/nget/assets/images/secondery-logo.png"
+width="40">
+</div>
+<div class="row mb-3">
+<div class="col-6"><small class="text-muted">PNR NUMBER</small><div
+class="fw-bold" id="tPnr">92400119238</div></div>
+<div class="col-6 text-end"><small class="text-muted">TRANSACTION
+ID</small><div class="fw-bold">100000425162</div></div>
+</div>
+<div class="bg-light p-3 rounded mb-3">
+<div class="fw-bold" id="tTrain"></div>
+<div class="small text-muted" id="tRoute"></div>
+</div>
+<table class="table table-sm small">
+<thead><tr><th>Passenger</th><th>Age</th><th>Status</th></tr></thead>
+<tbody><tr><td id="tName"></td><td id="tAge"></td><td class="text-success
+fw-bold">CNF</td></tr></tbody>
+</table>
+<div class="text-center mt-4 no-print">
+FACULTY OF ENGINEERING AND TECHNOLOGY
+Department of Computer Science Engineering &
+Cyber Security
+01CC0402– Web Development Technology – Lab#7
+Bharath Ravikanti (92400119308)
+<button class="btn btn-outline-dark" onclick="window.print()"><i class="bi biprinter"></i> Print Ticket</button>
+<button class="btn btn-link block" onclick="location.reload()">Book
+Another</button>
+</div>
+</div>
+</div>
+<script>
+const userDb = { email: "", pass: "", phone: "" };
+let currentTrain = {};
+function showPage(id) {
+['registerPage', 'forgotPage', 'loginPage', 'searchPage', 'resultsPage', 'bookingPage',
+'ticketPage'].forEach(p => {
+document.getElementById(p).style.display = (p === id) ? 'block' : 'none';
+});
+}
+// Reg Logic
+document.getElementById('regForm').onsubmit = (e) => {
+e.preventDefault();
+const email = document.getElementById('regEmail').value;
+const phone = document.getElementById('regPhone').value;
+if(phone.length !== 10) return alert("Phone must be exactly 10 digits");
+userDb.email = email;
+userDb.pass = document.getElementById('regPass').value;
+userDb.phone = phone;
+alert("Account Created!");
+FACULTY OF ENGINEERING AND TECHNOLOGY
+Department of Computer Science Engineering &
+Cyber Security
+01CC0402– Web Development Technology – Lab#7
+Bharath Ravikanti (92400119308)
+showPage('loginPage');
+};
+// Login Logic
+document.getElementById('logForm').onsubmit = (e) => {
+e.preventDefault();
+if(document.getElementById('logEmail').value === userDb.email &&
+document.getElementById('logPass').value === userDb.pass) {
+document.getElementById('userBadge').classList.remove('d-none');
+document.getElementById('displayUser').innerText = userDb.email;
+showPage('searchPage');
+} else {
+alert("Login Failed! Please register first.");
+}
+};
+// Forgot Logic
+function mockReset() {
+const ph = document.getElementById('forgotPhone').value;
+if(ph === userDb.phone && ph !== "") {
+alert("Mock OTP sent to " + ph + ". Your password is: " + userDb.pass);
+showPage('loginPage');
+} else {
+alert("Mobile number not found!");
+}
+}
+// Search Logic
+FACULTY OF ENGINEERING AND TECHNOLOGY
+Department of Computer Science Engineering &
+Cyber Security
+01CC0402– Web Development Technology – Lab#7
+Bharath Ravikanti (92400119308)
+document.getElementById('searchForm').onsubmit = (e) => {
+e.preventDefault();
+const f = document.getElementById('fromStn').value;
+const t = document.getElementById('toStn').value;
+document.getElementById('routeDisplay').innerText = f + " to " + t;
+const list = document.getElementById('trainList');
+list.innerHTML = "";
+["Rajdhani Express", "Shatabdi Exp", "Humsafar Exp"].forEach((name, i) => {
+list.innerHTML += `
+<div class="train-card p-3 shadow-sm">
+<div class="row align-items-center">
+<div class="col-md-5">
+<h5 class="fw-bold mb-0">${name}</h5>
+<small class="text-muted">Daily | ${f} → ${t}</small>
+</div>
+<div class="col-md-7 text-end">
+<div class="avail-box d-inline-block me-2" onclick="goBook('${name}', 'SL',
+850)">
+1450)">
+<div class="small fw-bold">SL</div>
+<div class="text-available">AVL-14</div>
+<div class="fw-bold">₹850</div>
+</div>
+<div class="avail-box d-inline-block" onclick="goBook('${name}', '3A',
+<div class="small fw-bold">3A</div>
+FACULTY OF ENGINEERING AND TECHNOLOGY
+Department of Computer Science Engineering &
+Cyber Security
+01CC0402– Web Development Technology – Lab#7
+Bharath Ravikanti (92400119308)
+<div class="text-available text-primary">AVL-08</div>
+<div class="fw-bold">₹1450</div>
+</div>
+</div>
+</div>
+</div>`;
+});
+showPage('resultsPage');
+};
+function goBook(n, c, p) {
+currentTrain = { name: n, cls: c, price: p, route:
+document.getElementById('routeDisplay').innerText };
+showPage('bookingPage');
+}
+function handlePayment() {
+const name = document.getElementById('pName').value;
+if(!name) return alert("Enter Passenger Name");
+alert("UPI Payment Success!");
+// Populate Ticket
+document.getElementById('tName').innerText = name;
+document.getElementById('tAge').innerText =
+document.getElementById('pAge').value;
+document.getElementById('tTrain').innerText = currentTrain.name + " (" +
+currentTrain.cls + ")";
+document.getElementById('tRoute').innerText = currentTrain.route;
+FACULTY OF ENGINEERING AND TECHNOLOGY
+Department of Computer Science Engineering &
+Cyber Security
+01CC0402– Web Development Technology – Lab#7
+Bharath Ravikanti (92400119308)
+showPage('ticketPage');
+}
+</script>
+<style media="print">
+.no-print, .navbar, .hero { display: none !important; }
+.ticket-box { border: none; box-shadow: none; margin: 0; }
+</style>
+</body>
+</html>
